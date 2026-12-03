@@ -211,3 +211,24 @@ button {
 .results-table tbody tr:hover {
   background-color: #f0f9ff;
 }
+
+.thumb-producto {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+}
+
+.sin-imagen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  background-color: #f1f5f9;
+  color: #94a3b8;
+  font-size: 0.75rem;
+}

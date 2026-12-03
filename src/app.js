@@ -1,7 +1,18 @@
-require('dotenv').config();
 const path = require('path');
 const fastify = require('fastify')({ logger: true });
+const { server } = require('./config/env');
 const { pool, dbConfig } = require('./config/db');
+const { ejecutarScrapingProvefarma } = require('./workers/scraper.worker');
+const { buscarProductos, obtenerTodosLosProductos } = require('./models/producto.model');
+
+const URL_CATALOGO_PROVEFARMA =
+  'https://b2b.provefarma.cl/category/medicamentos/0ZG5d000000XZAMGA4';
+
+const estadoScraper = {
+  cargando: false,
+  total: 0,
+  error: null,
+};
 
 // Registrar plugins base (CORS y archivos estáticos de la carpeta public/)
 fastify.register(require('@fastify/cors'));
@@ -41,11 +52,42 @@ fastify.get('/api/databases', async (request, reply) => {
 
 
 
-// Función que arranca el servidor web y realiza la consulta inicial en consola
+// Endpoint de estado del catálogo en memoria RAM
+fastify.get('/api/estado-catalogo', async () => {
+  return {
+    ok: true,
+    cargando: estadoScraper.cargando,
+    total: obtenerTodosLosProductos().length,
+    error: estadoScraper.error,
+  };
+});
+
+// Endpoint de BÚSQUEDA EN TIEMPO REAL (GET): Filtra en RAM por nombre o código de barras
+fastify.get('/api/buscar', async (request) => {
+  const termino = String(request.query.q || '').trim();
+
+  if (!termino) {
+    return {
+      ok: true,
+      termino: '',
+      total: 0,
+      resultados: [],
+    };
+  }
+
+  const resultados = buscarProductos(termino);
+  return {
+    ok: true,
+    termino,
+    total: resultados.length,
+    resultados,
+  };
+});
+
+// Función que arranca el servidor web, verifica MariaDB y ejecuta el scraper en memoria
 const start = async () => {
   try {
-    const port = Number(process.env.PORT) || 3000;
-    await fastify.listen({ port, host: '0.0.0.0' });
+    await fastify.listen({ port: server.port, host: '0.0.0.0' });
   } catch (err) {
     fastify.log.error(err);
     process.exit(1);
@@ -67,6 +109,23 @@ const start = async () => {
     console.error(`ERROR DE CONEXION A MARIADB (${dbConfig.host}:${dbConfig.port}): ${dbErr.message}`);
     console.error('============================================================\n');
   }
+
+  // Ejecutar scraper de Provefarma apenas encienda el servidor para poblar la memoria RAM
+  estadoScraper.cargando = true;
+  estadoScraper.error = null;
+  console.log('Iniciando scraping inicial de Provefarma en segundo plano...');
+
+  ejecutarScrapingProvefarma(URL_CATALOGO_PROVEFARMA, 50)
+    .then((productos) => {
+      estadoScraper.cargando = false;
+      estadoScraper.total = productos.length;
+      console.log(`Catálogo listo en memoria: ${estadoScraper.total} medicamentos disponibles para búsqueda.`);
+    })
+    .catch((scraperErr) => {
+      estadoScraper.cargando = false;
+      estadoScraper.error = scraperErr.message;
+      console.error('Error al ejecutar el scraper inicial de Provefarma:', scraperErr.message);
+    });
 };
 
 start();

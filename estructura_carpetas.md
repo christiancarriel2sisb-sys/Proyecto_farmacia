@@ -33,18 +33,7 @@ App-Farmacia/
 
 ## 2. Flujo entre Capas
 
-```mermaid
-flowchart TD
-    UI["public/ (HTML + CSS + JS)"] -->|Petición HTTP REST| Routes["src/routes/"]
-    Routes --> Controllers["src/controllers/"]
-    Controllers -->|Lectura / Escritura rápida| Models["src/models/"]
-    Controllers -->|Encola tarea pesada| Workers["src/workers/"]
-    Controllers -->|Lógica compartida| Services["src/services/"]
-    Workers -->|Scraping / API Proveedor| Adapters["src/adapters/"]
-    Workers -->|Persiste resultados| Models
-    Services -->|Consulta / Persiste| Models
-    Models --> Config["src/config/ (Pool MariaDB)"]
-```
+![Diagrama de Flujo entre Capas](./docs/flujo_capas.svg)
 
 ---
 

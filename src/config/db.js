@@ -1,13 +1,13 @@
 const mysql = require('mysql2/promise');
-require('dotenv').config();
+const { db } = require('./env');
 
-// Configuración de conexión leída automáticamente desde el archivo .env
+// Configuración de conexión tomada desde el objeto db en env.js
 const dbConfig = {
-  host: process.env.DB_HOST || 'localhost',
-  port: Number(process.env.DB_PORT) || 3306,
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || undefined,
+  host: db.host,
+  port: db.port,
+  user: db.user,
+  password: db.password,
+  database: db.database,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
