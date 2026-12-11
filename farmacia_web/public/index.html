@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Gestión Farmacéutica - Comparador de Droguerías</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="header-titles">
+        <h1>Catálogo Comparativo de Medicamentos</h1>
+        <p>Consulta de precios, vencimientos y disponibilidad por droguería</p>
+      </div>
+
+      <!-- Botón de Carrito de Compras en la esquina superior derecha -->
+      <button type="button" id="btn-abrir-carrito" class="cart-trigger" aria-label="Abrir carrito de compras">
+        <span class="cart-trigger-icon-wrap">
+          <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5"></circle>
+            <circle cx="18" cy="20" r="1.5"></circle>
+            <path d="M2.5 3h2.6l2.2 11.2a1.8 1.8 0 0 0 1.8 1.4h8.8a1.8 1.8 0 0 0 1.7-1.3L21.5 6H6"></path>
+          </svg>
+          <span id="cart-badge-count" class="cart-badge">0</span>
+        </span>
+        <span class="cart-trigger-info">
+          <span class="cart-trigger-label">Carrito</span>
+          <span id="cart-trigger-total" class="cart-trigger-total">$0</span>
+        </span>
+      </button>
+    </header>
+
+    <!-- Panel superior: Cuadro de búsqueda a la izquierda + Vista previa dinámica de imagen a la derecha -->
+    <section class="top-panel">
+      <div class="card search-card">
+        <label for="input-busqueda" class="search-label">Búsqueda de productos</label>
+        <form id="form-busqueda" class="search-form">
+          <input
+            type="text"
+            id="input-busqueda"
+            class="search-input"
+            placeholder="Ingrese nombre del medicamento o código de barra..."
+            autocomplete="off"
+            autofocus
+          >
+          <button type="submit" id="btn-buscar" class="btn-primary">Buscar</button>
+        </form>
+        <p class="search-hint">
+          Resultados ordenados de menor a mayor precio. Haga clic sobre una droguería o producto para asignar unidades al carrito.
+        </p>
+      </div>
+
+      <aside class="card preview-card" aria-label="Vista previa del medicamento">
+        <div id="preview-frame" class="preview-frame">
+          <img id="preview-img" class="preview-img hidden" src="" alt="Imagen del medicamento">
+          <div id="preview-placeholder" class="preview-placeholder">
+            <svg class="preview-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <circle cx="8.5" cy="9.5" r="1.5"></circle>
+              <path d="M21 15l-4.5-4.5L7 20"></path>
+            </svg>
+            <span id="preview-placeholder-text">Vista previa del producto</span>
+          </div>
+        </div>
+        <div id="preview-caption" class="preview-caption">Pase el cursor sobre un medicamento</div>
+      </aside>
+    </section>
+
+    <!-- Tabla comparativa por droguerías -->
+    <section class="card results-card">
+      <div id="cuadro-resultados" class="results-box">
+        <table class="results-table tabla-vacia">
+          <thead>
+            <tr>
+              <th class="col-producto">Producto</th>
+              <th class="col-drogueria">Provefarma</th>
+              <th class="col-drogueria">Mediven</th>
+              <th class="col-drogueria">Droguería Toledo</th>
+              <th class="col-drogueria">Llacolen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="fila-estado-vacio">
+              <td colspan="5" class="celda-estado-vacio">
+                <div class="empty-state">
+                  Escriba el nombre o código de barra de un medicamento para comparar disponibilidad y precios entre droguerías.
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fondo oscuro sutil y Panel Lateral del Carrito de Compras -->
+  <div id="cart-overlay" class="cart-overlay hidden"></div>
+
+  <aside id="cart-drawer" class="cart-drawer hidden" aria-label="Carrito de compras por droguería">
+    <div class="cart-drawer-header">
+      <div>
+        <h2>Carrito de Compras</h2>
+        <p id="cart-subtitle" class="cart-subtitle">Productos segregados por droguería</p>
+      </div>
+      <div class="cart-header-actions">
+        <button type="button" id="btn-vaciar-carrito" class="btn-link-subtle hidden">Vaciar</button>
+        <button type="button" id="btn-cerrar-carrito" class="btn-close-cart" aria-label="Cerrar carrito">&times;</button>
+      </div>
+    </div>
+
+    <div id="cart-body" class="cart-drawer-body">
+      <div class="cart-empty">
+        No hay medicamentos agregados al carrito.
+      </div>
+    </div>
+
+    <footer class="cart-drawer-footer">
+      <div class="cart-totals-title">Detalle de totales por droguería</div>
+      <div id="cart-droguerias-totals" class="cart-droguerias-totals"></div>
+      <div class="cart-grand-total-row">
+        <span>Total general</span>
+        <strong id="cart-grand-total">$0</strong>
+      </div>
+    </footer>
+  </aside>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

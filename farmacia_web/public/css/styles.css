@@ -1,0 +1,1294 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #eef2f6;
+  color: #1f2d3d;
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem clamp(0.75rem, 1.8vw, 1.75rem) 1.15rem;
+  line-height: 1.45;
+  overflow-x: clip;
+}
+
+.container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Encabezado corporativo con carrito en la esquina superior derecha */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid #d8e0e8;
+}
+
+.header-titles {
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.header-titles h1 {
+  margin: 0 0 0.2rem 0;
+  font-size: clamp(1.1rem, 2vw, 1.38rem);
+  font-weight: 600;
+  color: #1e293b;
+  letter-spacing: -0.01em;
+}
+
+.header-titles p {
+  margin: 0;
+  color: #5b6b7c;
+  font-size: clamp(0.8rem, 1.3vw, 0.9rem);
+}
+
+/* Botón del carrito en esquina superior */
+.cart-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.48rem 0.9rem;
+  cursor: pointer;
+  color: #1e293b;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cart-trigger:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.cart-trigger-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background-color: #edf2f7;
+  color: #2c4c6b;
+}
+
+.cart-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: #2c4c6b;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-trigger-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.cart-trigger-label {
+  font-size: 0.74rem;
+  color: #64748b;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.cart-trigger-total {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #1e293b;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tarjetas base */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #dce3eb;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+/* Panel superior: Buscador + Vista previa a la derecha */
+.top-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 1rem;
+  align-items: stretch;
+  margin-bottom: 0.9rem;
+}
+
+.search-card {
+  padding: 1.2rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.search-label {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #3b4b5c;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.search-form {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.72rem 0.95rem;
+  font-size: 0.96rem;
+  border: 1px solid #c8d3df;
+  border-radius: 6px;
+  outline: none;
+  color: #1e293b;
+  background-color: #f9fbfd;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-input::placeholder {
+  color: #8796a6;
+}
+
+.search-input:focus {
+  background-color: #ffffff;
+  border-color: #3b5c7e;
+  box-shadow: 0 0 0 3px rgba(59, 92, 126, 0.12);
+}
+
+.btn-primary {
+  border: 1px solid #2c4c6b;
+  border-radius: 6px;
+  padding: 0.72rem 1.3rem;
+  font-size: 0.93rem;
+  font-weight: 600;
+  background-color: #2c4c6b;
+  color: #ffffff;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary:hover {
+  background-color: #223c55;
+  border-color: #223c55;
+}
+
+.search-hint {
+  margin: 0.6rem 0 0 0;
+  font-size: 0.81rem;
+  color: #6b7c8f;
+}
+
+/* Tarjeta de vista previa de imagen (derecha del buscador) */
+.preview-card {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #fafbfd;
+}
+
+.preview-frame {
+  height: 132px;
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #e3e8ef;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.4rem;
+}
+
+.preview-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.preview-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  color: #8896a6;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.preview-icon {
+  width: 28px;
+  height: 28px;
+  color: #9aa7b5;
+  flex-shrink: 0;
+}
+
+#preview-placeholder-text {
+  font-size: 0.78rem;
+}
+
+.preview-caption {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  color: #4f6072;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 1.15em;
+}
+
+/* Contenedor de resultados */
+.results-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  min-height: 420px;
+}
+
+.results-box {
+  flex: 1;
+  height: calc(100vh - 275px);
+  height: calc(100dvh - 275px);
+  min-height: 420px;
+  overflow: auto;
+  background-color: #ffffff;
+  -webkit-overflow-scrolling: touch;
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 400px;
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  color: #6b7c8f;
+  font-size: 0.94rem;
+}
+
+.empty-state.error-text {
+  color: #8b2c2c;
+  background-color: #fcf6f6;
+}
+
+/* Tabla comparativa empresarial */
+.results-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.89rem;
+  background-color: #ffffff;
+}
+
+.results-table.tabla-vacia {
+  height: 100%;
+}
+
+.results-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: #f3f6f9;
+  color: #2f4052;
+  text-align: left;
+  padding: 0.76rem 0.78rem;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  border-bottom: 1px solid #cfd8e2;
+}
+
+.results-table th.col-producto {
+  width: 24%;
+}
+
+.results-table th.col-drogueria {
+  border-left: 1px solid #e3e9f0;
+}
+
+.results-table td {
+  padding: 0.72rem 0.78rem;
+  border-bottom: 1px solid #e7ecf2;
+  vertical-align: top;
+  color: #243447;
+}
+
+.results-table td.celda-estado-vacio {
+  padding: 0;
+  border-bottom: none;
+  vertical-align: middle;
+  height: 100%;
+}
+
+.tabla-vacia .empty-state {
+  min-height: 320px;
+}
+
+.results-table td.celda-drogueria {
+  border-left: 1px solid #eef2f6;
+  transition: background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.results-table td.celda-vacia {
+  background-color: #fcfdfe;
+  cursor: default;
+}
+
+.fila-producto {
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.fila-producto:hover {
+  background-color: #f4f7fa;
+}
+
+.fila-producto:hover td.celda-vacia {
+  background-color: #f6f9fc;
+}
+
+.fila-producto.seleccionada {
+  background-color: #edf2f7;
+}
+
+.fila-producto.seleccionada td.celda-producto {
+  box-shadow: inset 3px 0 0 #2c4c6b;
+}
+
+.fila-producto.seleccionada td.celda-vacia {
+  background-color: #f2f5f9;
+}
+
+.results-table td.celda-drogueria.celda-activa {
+  background-color: #e4ecf5;
+  box-shadow: inset 0 0 0 1.5px #3b5c7e;
+}
+
+.producto-nombre {
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 0.91rem;
+  overflow-wrap: anywhere;
+}
+
+/* Datos dentro de cada columna de droguería */
+.oferta-drogueria {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.oferta-precio-linea {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.oferta-precio {
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  font-variant-numeric: tabular-nums;
+}
+
+.etiqueta-menor-precio {
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: #2c4c6b;
+  background-color: #e6eef6;
+  border: 1px solid #cddbe9;
+  padding: 0.06rem 0.38rem;
+  border-radius: 4px;
+}
+
+.badge-en-carrito {
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #36587a;
+  padding: 0.08rem 0.42rem;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.oferta-detalle {
+  font-size: 0.78rem;
+  color: #556678;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.oferta-detalle span {
+  color: #748494;
+}
+
+/* Cuadro de selección de cantidad y droguería al seleccionar un producto */
+.cuadro-cantidad {
+  margin-top: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  background-color: #ffffff;
+  border: 1px solid #c2cfdc;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  cursor: default;
+}
+
+.cantidad-droguerias-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.drogueria-chip {
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  color: #475569;
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 0.22rem 0.55rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.drogueria-chip:hover {
+  background-color: #eef2f6;
+}
+
+.drogueria-chip.activa {
+  background-color: #2c4c6b;
+  border-color: #2c4c6b;
+  color: #ffffff;
+}
+
+.cantidad-stepper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.cantidad-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #364759;
+}
+
+.cantidad-controles {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #c5d1de;
+  border-radius: 5px;
+  overflow: hidden;
+  background-color: #f8fafc;
+}
+
+.qty-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background-color: #eef2f6;
+  color: #243447;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  touch-action: manipulation;
+  transition: background-color 0.12s ease;
+}
+
+.qty-btn:hover {
+  background-color: #dde5ee;
+}
+
+.qty-btn:active {
+  background-color: #cfd9e5;
+}
+
+.qty-input {
+  width: 56px;
+  height: 30px;
+  border: none;
+  border-left: 1px solid #d5dfe9;
+  border-right: 1px solid #d5dfe9;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1e293b;
+  background-color: #ffffff;
+  outline: none;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+
+.qty-input::-webkit-outer-spin-button,
+.qty-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.qty-input:focus {
+  background-color: #f4f8fc;
+}
+
+/* Panel lateral del Carrito de Compras */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.32);
+  z-index: 40;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(520px, 100vw);
+  height: 100vh;
+  height: 100dvh;
+  background-color: #f8fafc;
+  border-left: 1px solid #cbd5e1;
+  box-shadow: -6px 0 20px rgba(15, 23, 42, 0.08);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.15rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #dce3eb;
+}
+
+.cart-drawer-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.cart-subtitle {
+  margin: 0.15rem 0 0 0;
+  font-size: 0.79rem;
+  color: #64748b;
+}
+
+.cart-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.btn-link-subtle {
+  background: transparent;
+  border: 1px solid #d5dfe9;
+  border-radius: 5px;
+  padding: 0.32rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+}
+
+.btn-link-subtle:hover {
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+.btn-close-cart {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #dce3eb;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  color: #334155;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-close-cart:hover {
+  background-color: #e2e8f0;
+}
+
+.cart-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.cart-empty {
+  margin: auto 0;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.9rem;
+  padding: 2.5rem 1rem;
+}
+
+/* Bloques segregados por droguería dentro del carrito */
+.cart-group {
+  background-color: #ffffff;
+  border: 1px solid #d8e1ea;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cart-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  background-color: #edf2f7;
+  border-bottom: 1px solid #d8e1ea;
+}
+
+.cart-group-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.cart-group-subtotal {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #243447;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-group-items {
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-item {
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid #eef2f6;
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item-thumb {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.cart-item-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.cart-item-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cart-item-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.cart-item-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1e293b;
+  overflow-wrap: anywhere;
+}
+
+.btn-remove-item {
+  background: transparent;
+  border: none;
+  color: #7b8a9a;
+  font-size: 0.76rem;
+  cursor: pointer;
+  padding: 0.1rem 0.25rem;
+  flex-shrink: 0;
+}
+
+.btn-remove-item:hover {
+  color: #8b2c2c;
+  text-decoration: underline;
+}
+
+.cart-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.22rem 0.8rem;
+  font-size: 0.77rem;
+  color: #556678;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-item-meta span {
+  color: #748494;
+}
+
+.cart-item-bottom {
+  margin-top: 0.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.cart-item-total {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pie de acción por droguería con botón de exportación a Excel (.xlsx) */
+.cart-group-footer {
+  padding: 0.65rem 0.9rem;
+  background-color: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cart-group-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.cart-group-count {
+  font-size: 0.77rem;
+  font-weight: 500;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-excel-pedido {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.44rem 0.78rem;
+  border-radius: 6px;
+  border: 1px solid #1f5c3a;
+  background-color: #1f6f43;
+  color: #ffffff;
+  font-size: 0.79rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-excel-pedido:hover:not(:disabled) {
+  background-color: #185835;
+  border-color: #154c2e;
+}
+
+.btn-excel-pedido:active:not(:disabled) {
+  background-color: #13462a;
+}
+
+.btn-excel-pedido:disabled {
+  opacity: 0.68;
+  cursor: wait;
+}
+
+.btn-excel-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.cart-excel-error {
+  font-size: 0.75rem;
+  color: #8b2c2c;
+  background-color: #fcf6f6;
+  border: 1px solid #efd5d5;
+  border-radius: 5px;
+  padding: 0.35rem 0.55rem;
+}
+
+/* Pie de totales del carrito */
+.cart-drawer-footer {
+  background-color: #ffffff;
+  border-top: 1px solid #cfd8e2;
+  padding: 0.9rem 1.15rem calc(1.05rem + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cart-totals-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #5b6b7c;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.cart-droguerias-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cart-drogueria-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #334155;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-drogueria-total-row.sin-monto {
+  color: #8796a6;
+}
+
+.cart-grand-total-row {
+  margin-top: 0.3rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid #dce3eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-grand-total-row strong {
+  font-size: 1.12rem;
+  color: #1e3a5f;
+}
+
+/* =========================================================================
+   Adaptabilidad: Tablets y pantallas medianas (681px a 1024px)
+   ========================================================================= */
+@media (max-width: 1024px) {
+  .top-panel {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 0.8rem;
+  }
+
+  .search-card {
+    padding: 1rem 1.1rem;
+  }
+
+  .preview-frame {
+    height: 118px;
+  }
+
+  .results-table th,
+  .results-table td {
+    padding: 0.65rem 0.6rem;
+  }
+
+  .results-table td.celda-estado-vacio {
+    padding: 0;
+  }
+
+  .results-table th.col-producto {
+    width: 24%;
+  }
+
+  .oferta-precio {
+    font-size: 0.92rem;
+  }
+
+  .oferta-detalle {
+    font-size: 0.75rem;
+  }
+}
+
+/* =========================================================================
+   Adaptabilidad: Teléfonos celulares y pantallas verticales (<= 680px)
+   ========================================================================= */
+@media (max-width: 680px) {
+  body {
+    padding: 0.65rem 0.6rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .header {
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.65rem;
+  }
+
+  .header-titles {
+    flex: 1 1 170px;
+  }
+
+  .header-titles p {
+    display: none;
+  }
+
+  .cart-trigger {
+    padding: 0.4rem 0.7rem;
+    gap: 0.55rem;
+  }
+
+  .cart-trigger-icon-wrap {
+    width: 30px;
+    height: 30px;
+  }
+
+  .cart-trigger-total {
+    font-size: 0.86rem;
+  }
+
+  /* display: contents permite que preview-card haga sticky respecto a todo .container al hacer scroll */
+  .top-panel {
+    display: contents;
+  }
+
+  .search-card {
+    padding: 0.85rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .search-label {
+    font-size: 0.76rem;
+    margin-bottom: 0.4rem;
+  }
+
+  /* 16px evita zoom automático forzado en navegadores móviles (iOS/Android) */
+  .search-input {
+    font-size: 16px;
+    padding: 0.62rem 0.75rem;
+  }
+
+  .btn-primary {
+    padding: 0.65rem 0.95rem;
+    font-size: 0.9rem;
+  }
+
+  .search-hint {
+    font-size: 0.76rem;
+    margin-top: 0.45rem;
+  }
+
+  /* Barra horizontal compacta para la imagen del medicamento en celular */
+  .preview-card {
+    position: sticky;
+    top: 0.35rem;
+    z-index: 15;
+    margin-bottom: 0.75rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding: 0.5rem 0.7rem;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  }
+
+  .preview-frame {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    padding: 0.25rem;
+  }
+
+  .preview-placeholder {
+    padding: 0.2rem;
+    gap: 0.15rem;
+  }
+
+  .preview-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  #preview-placeholder-text {
+    display: none;
+  }
+
+  .preview-caption {
+    margin-top: 0;
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #2f4052;
+  }
+
+  /* En celular usamos el scroll natural de la página para mayor comodidad táctil */
+  .results-card {
+    flex: initial;
+    min-height: 0;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .results-box {
+    flex: initial;
+    height: auto;
+    max-height: none;
+    min-height: 220px;
+    overflow: visible;
+    background-color: transparent;
+  }
+
+  .empty-state {
+    height: auto;
+    background-color: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    min-height: 240px;
+    padding: 1.5rem 1rem;
+    font-size: 0.88rem;
+  }
+
+  /* Transformar filas de tabla en tarjetas comparativas sin scroll horizontal */
+  .results-table,
+  .results-table tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    background-color: transparent;
+  }
+
+  .results-table.tabla-vacia {
+    height: auto;
+  }
+
+  .results-table tr.fila-estado-vacio,
+  .results-table td.celda-estado-vacio {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+  }
+
+  .results-table thead {
+    display: none;
+  }
+
+  .results-table tr.fila-producto {
+    display: block;
+    background-color: #ffffff;
+    border: 1px solid #d8e1ea;
+    border-radius: 8px;
+    margin-bottom: 0.7rem;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+
+  .results-table tr.fila-producto.seleccionada {
+    border-color: #2c4c6b;
+    background-color: #ffffff;
+  }
+
+  .results-table td.celda-producto {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    background-color: #f6f9fc;
+    border-bottom: 1px solid #e3e9f0;
+  }
+
+  .fila-producto.seleccionada td.celda-producto {
+    background-color: #eaf0f6;
+    box-shadow: inset 3px 0 0 #2c4c6b;
+  }
+
+  .results-table td.celda-drogueria {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 0.6rem;
+    align-items: start;
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    border-left: none;
+    border-bottom: 1px solid #eef2f6;
+    min-height: 38px;
+  }
+
+  .results-table td.celda-drogueria:last-child {
+    border-bottom: none;
+  }
+
+  .results-table td.celda-drogueria::before {
+    content: attr(data-drogueria);
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: #526375;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding-top: 0.12rem;
+  }
+
+  /* Controles táctiles cómodos para celular */
+  .qty-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.15rem;
+  }
+
+  .qty-input {
+    width: 60px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .drogueria-chip {
+    padding: 0.32rem 0.62rem;
+    font-size: 0.76rem;
+  }
+
+  /* Carrito a pantalla completa en celular */
+  .cart-drawer {
+    width: 100%;
+    border-left: none;
+  }
+
+  .cart-drawer-body {
+    padding: 0.8rem;
+  }
+
+  .cart-group-footer-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-excel-pedido {
+    width: 100%;
+    padding: 0.56rem 0.85rem;
+    font-size: 0.83rem;
+  }
+}
+
+/* Teléfonos muy angostos (<= 380px) */
+@media (max-width: 380px) {
+  .search-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-primary {
+    width: 100%;
+  }
+
+  .results-table td.celda-drogueria {
+    grid-template-columns: 94px minmax(0, 1fr);
+    padding: 0.55rem 0.7rem;
+  }
+}

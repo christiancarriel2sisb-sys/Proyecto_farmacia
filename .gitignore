@@ -2,4 +2,7 @@ node_modules/
 .env
 .env.*
 *.log
+*.sql
 data/
+iteraciones
+**/public/img/medicamentos/

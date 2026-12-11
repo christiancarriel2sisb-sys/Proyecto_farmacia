@@ -1,0 +1,23 @@
+{
+  "name": "farmacia-web",
+  "version": "1.0.0",
+  "description": "Interfaz web y API de catálogo y pedidos conectada a MariaDB",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon --ignore public/img/ src/app.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/static": "^10.1.12",
+    "dotenv": "^18.0.10",
+    "exceljs": "^4.4.0",
+    "fastify": "^5.12.8",
+    "mysql2": "^3.24.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

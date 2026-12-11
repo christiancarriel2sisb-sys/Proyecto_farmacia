@@ -1,76 +1,115 @@
 # Estructura de Carpetas y Arquitectura del Proyecto
 
-Este documento describe la organización de directorios de **App-Farmacia**, diseñada bajo una **Arquitectura Modular en Capas con Procesamiento Asíncrono**.
+Este documento describe la organización de **Proyecto Farmacia**, estructurado en **dos sistemas Node.js independientes** que pueden ejecutarse y desplegarse en servidores separados por seguridad, aislamiento de recursos y escalabilidad, comunicándose a través de **MariaDB**:
+
+1. **`farmacia_scraper/`:** Motor autónomo de autenticación, scraping e ingesta hacia MariaDB (Playwright + APIs de droguerías).
+2. **`farmacia_web/`:** Servidor web liviano e interfaz de búsqueda en tiempo real en modo de solo consulta (Fastify + Vanilla JS, sin Playwright).
 
 ---
 
 ## 1. Diagrama del Árbol de Directorios
 
 ```text
-App-Farmacia/
-├── public/                     # CAPA DE PRESENTACIÓN (Frontend liviano)
-│   ├── css/                    # Hojas de estilo (ej. Pico.css, estilos propios)
-│   ├── js/                     # Lógica Vanilla JS del cliente (fetch API, eventos DOM)
-│   └── index.html              # Vista principal de la aplicación
+Proyecto_farmacia/
+├── farmacia_scraper/               # SISTEMA 1: MOTOR INDEPENDIENTE DE SCRAPING E INGESTA
+│   ├── data/
+│   │   └── sessions/               # Sesiones persistentes por proveedor (ignorado en Git)
+│   │       ├── provefarma.json
+│   │       ├── mediven.json
+│   │       └── drogueriatoledo.json
+│   ├── scripts/                    # Ejecutores individuales por droguería
+│   │   ├── run-mediven-scraper.js
+│   │   └── run-drogueriatoledo-scraper.js
+│   ├── src/
+│   │   ├── adapters/               # 1 conector aislado por cada droguería
+│   │   │   ├── provefarma.adapter.js
+│   │   │   ├── mediven.adapter.js
+│   │   │   └── drogueriatoledo.adapter.js
+│   │   ├── config/                 # Variables de entorno y pool MariaDB del scraper
+│   │   │   ├── env.js
+│   │   │   └── db.js
+│   │   ├── models/                 # Escritura transaccional (INSERT / UPDATE) en MariaDB
+│   │   │   └── producto.model.js
+│   │   ├── services/               # Servicios globales reutilizados por todos los adapters
+│   │   │   ├── session.service.js  # Gestión global de Playwright y sesiones JSON
+│   │   │   └── imagen.service.js   # Descarga y validación de fotografías reales (.jpg)
+│   │   ├── workers/                # Orquestación por bloques y progreso limpio en consola
+│   │   │   └── scraper.worker.js
+│   │   └── index.js                # Punto de entrada principal del sistema scraper
+│   ├── .env                        # Credenciales de BD y portales B2B (ignorado en Git)
+│   └── package.json                # Dependencias exclusivas de scraping (playwright, mysql2, etc.)
 │
-├── src/                        # CÓDIGO FUENTE DEL BACKEND (Node.js + Fastify)
-│   ├── config/                 # Configuraciones globales (Pool MariaDB, env, colas)
-│   ├── routes/                 # Definición de endpoints de la API REST
-│   ├── controllers/            # Controladores HTTP ligeros (validan y delegan/encolan)
-│   ├── models/                 # Acceso a datos y consultas SQL hacia MariaDB
-│   ├── services/               # Lógica de negocio transversal (SII, cifrado, utilidades)
-│   ├── adapters/               # Conectores aislados por cada droguería / proveedor
-│   ├── workers/                # Procesos asíncronos en 2° plano (Playwright, cronjobs)
-│   └── app.js                  # Punto de entrada y arranque del servidor Fastify
+├── farmacia_web/                   # SISTEMA 2: SERVIDOR WEB E INTERFAZ DE CONSULTA
+│   ├── public/                     # Capa de presentación servida por Fastify
+│   │   ├── css/
+│   │   │   └── styles.css
+│   │   ├── img/
+│   │   │   └── medicamentos/       # Fotografías locales (.jpg) de los productos
+│   │   ├── js/
+│   │   │   └── main.js             # Buscador en tiempo real (fetch API + debounce)
+│   │   └── index.html              # Interfaz web principal
+│   ├── src/
+│   │   ├── config/                 # Variables de entorno y pool MariaDB del servidor web
+│   │   │   ├── env.js
+│   │   │   └── db.js
+│   │   ├── controllers/            # Preparada para controladores HTTP de nuevos módulos
+│   │   ├── models/                 # Modelo SQL de SOLO LECTURA (buscarProductos, contarProductos)
+│   │   │   └── producto.model.js
+│   │   ├── routes/                 # Preparada para endpoints REST adicionales
+│   │   └── app.js                  # Servidor Fastify y endpoints de búsqueda
+│   ├── .env                        # Configuración exclusiva de BD y puerto web (ignorado en Git)
+│   └── package.json                # Dependencias livianas (fastify, mysql2, dotenv)
 │
-├── node_modules/               # Dependencias instaladas por NPM (ignorado en Git)
-├── .env                        # Variables de entorno secretas (ignorado en Git)
-├── .gitignore                  # Reglas de exclusión para el control de versiones Git
-└── package.json                # Manifiesto del proyecto, dependencias y scripts NPM
+├── docs/
+│   └── flujo_capas.svg             # Diagrama vectorial de arquitectura de ambos sistemas
+├── iteraciones/                    # Bitácora técnica de avances del proyecto (ignorada en Git)
+├── .gitignore                      # Reglas globales de exclusión para Git / GitHub
+├── estructura_carpetas.md          # Este documento de arquitectura
+└── guia_archivos_y_diccionario.md  # Guía detallada de archivos, tablas SQL y diccionario de código
 ```
 
 ---
 
-## 2. Flujo entre Capas
+## 2. Flujo entre Sistemas y Capas
 
-![Diagrama de Flujo entre Capas](./docs/flujo_capas.svg)
+![Diagrama de Flujo entre Sistemas y Capas](./docs/flujo_capas.svg)
 
 ---
 
-## 3. Detalle y Propósito de Cada Carpeta
+## 3. Detalle y Propósito de Cada Sistema
 
-### Capa de Presentación (`public/`)
-Servida directamente por Fastify mediante `@fastify/static` sin necesidad de servidores web adicionales en desarrollo.
+### Sistema 1: Motor de Extracción (`farmacia_scraper/`)
+Diseñado para ejecutarse como proceso independiente o tarea programada en su propio servidor, sin exponer puertos HTTP y aislando completamente el consumo de CPU/RAM de Playwright y las credenciales de proveedores B2B.
 
-| Carpeta / Archivo | ¿Para qué sirve? | Ejemplos de archivos |
+| Carpeta / Archivo | ¿Para qué sirve? | Archivos actuales |
 | :--- | :--- | :--- |
-| **`public/`** | Contenedor raíz de todos los activos estáticos accesibles por el navegador. | `index.html`, `favicon.ico` |
-| **`public/css/`** | Almacena frameworks CSS ligeros y estilos personalizados de la interfaz. | `pico.min.css`, `styles.css` |
-| **`public/js/`** | Contiene los scripts del navegador (Vanilla JS) que consumen la API REST del backend y actualizan la pantalla. | `main.js`, `api.js`, `ui.js` |
-| **`public/index.html`** | Página principal donde el usuario busca medicamentos, compara precios entre droguerías y gestiona pedidos/facturación. | — |
+| **`farmacia_scraper/src/config/`** | Carga el `.env` propio del scraper y organiza las credenciales por dominio (`db`, `provefarma`, `mediven`, `drogueriatoledo`), además de inicializar el `pool` de MariaDB. | `env.js`, `db.js` |
+| **`farmacia_scraper/src/services/`** | **Funciones globales compartidas por todos los scrapers:** gestión de navegadores headless con camuflaje, reutilización de sesiones JSON y descarga validada de imágenes. | `session.service.js`, `imagen.service.js` |
+| **`farmacia_scraper/src/adapters/`** | **1 archivo independiente por proveedor.** Cada adapter sabe cómo autenticarse, interceptar JSONs o consultar la API privada de su droguería y normalizar los datos al formato común. | `provefarma.adapter.js`, `mediven.adapter.js`, `drogueriatoledo.adapter.js` |
+| **`farmacia_scraper/src/workers/`** | Orquesta la extracción, descarga de fotos e inserción incremental en MariaDB por bloques (10 páginas o 100 productos), mostrando el progreso en vivo en una sola línea de consola. | `scraper.worker.js` |
+| **`farmacia_scraper/src/models/`** | Gestiona el registro de proveedores en `droguerias` y el guardado transaccional (`INSERT` / `UPDATE` sin duplicar) en `productos`. | `producto.model.js` |
+| **`farmacia_scraper/scripts/`** | Scripts directos para ejecutar el scraping de una droguería puntual (`npm run scrape:mediven`, `npm run scrape:toledo`) sin correr los demás proveedores. | `run-mediven-scraper.js`, `run-drogueriatoledo-scraper.js` |
+| **`farmacia_scraper/data/sessions/`** | Almacena localmente los estados autenticados (`cookies` + `localStorage`) para evitar repetir el formulario de login mientras la sesión siga vigente. | `provefarma.json`, `mediven.json`, `drogueriatoledo.json` |
 
 ---
 
-### Capa de Backend (`src/`)
-Contiene toda la lógica del servidor dividida por responsabilidades para que el sistema sea fácil de mantener y escalar.
+### Sistema 2: Servidor Web y Buscador (`farmacia_web/`)
+Aplicación web rápida y liviana que no instala Playwright ni guarda credenciales de droguerías. Solo se conecta a MariaDB para consultar el catálogo consolidado y servir la interfaz al usuario.
 
-| Carpeta / Archivo | ¿Para qué sirve? | Ejemplos de archivos |
+| Carpeta / Archivo | ¿Para qué sirve? | Archivos actuales |
 | :--- | :--- | :--- |
-| **`src/config/`** | Centraliza la conexión a la base de datos **MariaDB** (`mysql2/promise`), validación de variables de entorno y configuración de colas o cronjobs. | `db.js`, `env.js`, `cron.js` |
-| **`src/routes/`** | Define las URLs (endpoints) de la API REST y las conecta con su controlador correspondiente. No contiene lógica de negocio. | `productos.routes.js`, `pedidos.routes.js`, `droguerias.routes.js` |
-| **`src/controllers/`** | Recibe las peticiones HTTP (`req`, `reply`), valida los datos de entrada y responde rápido al cliente. Si la tarea es pesada (como consultar portales web), la delega a un **worker**. | `productos.controller.js`, `pedidos.controller.js` |
-| **`src/models/`** | Encapsula todas las consultas SQL (`SELECT`, `INSERT`, `UPDATE`) hacia MariaDB. Ninguna otra capa escribe SQL directamente. | `producto.model.js`, `cotizacion.model.js`, `pedido.model.js` |
-| **`src/services/`** | Funciones de negocio compartidas por todo el sistema: cifrado de credenciales de droguerías, integración con facturación electrónica del **SII**, o cálculo de márgenes. | `crypto.service.js`, `sii.service.js`, `comparador.service.js` |
-| **`src/adapters/`** | **Módulos aislados por proveedor (1 archivo por droguería).** Cada adapter sabe cómo iniciar sesión, buscar precios o enviar un carro de compras en una droguería específica (vía Playwright o `axios`). Si una droguería cambia su web, solo se edita su archivo aquí. | `drogueriaA.adapter.js`, `drogueriaB.adapter.js` |
-| **`src/workers/`** | **Procesamiento asíncrono en segundo plano.** Ejecuta los navegadores headless de Playwright y tareas programadas (`node-cron`) para extraer catálogos/precios o emitir pedidos sin congelar la API web. | `scraper.worker.js`, `pedido.worker.js`, `facturacion.worker.js` |
-| **`src/app.js`** | Punto de entrada de la aplicación: inicializa Fastify, registra middlewares (CORS, archivos estáticos), monta las rutas y levanta el servidor en el puerto configurado. | — |
+| **`farmacia_web/public/`** | Interfaz web estática servida por Fastify: barra de búsqueda en tiempo real, tabla dinámica de resultados y carpeta `img/medicamentos/` con las fotos locales. | `index.html`, `css/styles.css`, `js/main.js` |
+| **`farmacia_web/src/config/`** | Carga únicamente las variables necesarias para el servidor web (`PORT` y conexión `db` a MariaDB). | `env.js`, `db.js` |
+| **`farmacia_web/src/models/`** | Modelo SQL **exclusivo de lectura** (`contarProductos` y `buscarProductos` con `INNER JOIN` entre `productos` y `droguerias`). No contiene métodos de escritura. | `producto.model.js` |
+| **`farmacia_web/src/app.js`** | Levanta Fastify, sirve `public/` y expone los endpoints de consulta `GET /api/buscar`, `GET /api/estado-catalogo` y `GET /api/databases`. | `app.js` |
+| **`farmacia_web/src/routes/` y `controllers/`** | Carpetas listas para separar nuevos módulos web del negocio (comparador, pedidos, facturación). | — |
 
 ---
 
-### Archivos Raíz de Configuración
+### Archivos Raíz del Repositorio
 
-| Archivo | ¿Para qué sirve? |
+| Archivo / Carpeta | ¿Para qué sirve? |
 | :--- | :--- |
-| **`.env`** | Guarda datos sensibles y específicos del entorno local (puerto, usuario y clave de MariaDB, llave maestra `ENCRYPTION_KEY`). **Nunca se sube a Git.** |
-| **`.gitignore`** | Indica a Git qué carpetas y archivos ignorar (`node_modules/` para no subir miles de archivos descargables y `.env` por seguridad). |
-| **`package.json`** | Registra las dependencias del proyecto (`fastify`, `mysql2`, `playwright`, etc.) y define los comandos rápidos como `npm run dev` y `npm start`. |
+| **`.gitignore`** | Protege el repositorio público evitando subir cualquier `node_modules/`, `.env`, `.env.*`, `*.log`, `data/` o `iteraciones` de ambos subsistemas. |
+| **`docs/flujo_capas.svg`** | Imagen vectorial con el diagrama de arquitectura de ambos sistemas conectados a MariaDB. |
+| **`guia_archivos_y_diccionario.md`** | Documentación completa de archivos, tablas relacionales en MariaDB y diccionario de funciones/variables de `farmacia_scraper` y `farmacia_web`. |
